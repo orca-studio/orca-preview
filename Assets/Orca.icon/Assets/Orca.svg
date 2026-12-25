@@ -1,27 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
   <defs>
-    <linearGradient id="ink" x1=".1" y1="0" x2=".4" y2="1">
-      <stop stop-color="#004662"/>
-      <stop offset="1" stop-color="#00142e"/>
-    </linearGradient>
-    <linearGradient id="foam" x1="0" y1="0" x2="1" y2=".35">
-      <stop stop-color="#ffffff"/>
-      <stop offset="1" stop-color="#6ceeea"/>
+    <linearGradient id="graphite" x1=".1" y1="0" x2=".55" y2="1">
+      <stop stop-color="#474747"/>
+      <stop offset="1" stop-color="#0e0e0e"/>
     </linearGradient>
   </defs>
-  <path fill="url(#ink)" d="M184 511
+  <path fill="url(#graphite)" d="M184 511
     C240 452 310 425 375 415
     C417 408 431 300 519 265
     C532 260 537 269 532 282
     C511 340 500 411 546 428
     C606 449 661 483 697 516
     A268 268 0 0 1 184 511Z"/>
-  <path fill="url(#foam)" d="M200 554
-    C334 631 428 454 654 603
-    C423 534 426 705 263 639
-    A268 268 0 0 1 200 554Z"/>
-  <path fill="#f3ffff" d="M292 525
-    C306 488 367 461 403 476
-    C417 482 401 507 372 522
-    C335 541 285 544 292 525Z"/>
+  <path fill="#ffffff" d="M279 522
+    C296 478 364 449 404 466
+    C422 474 401 502 369 518
+    C329 540 271 546 279 522Z"/>
 </svg>

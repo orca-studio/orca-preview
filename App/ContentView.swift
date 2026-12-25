@@ -1,8 +1,6 @@
 import SwiftUI
 import UniformTypeIdentifiers
 
-private let accent = Color(red: 0.02, green: 0.51, blue: 0.53)
-
 struct ContentView: View {
     @ObservedObject var app: AppDelegate
     @State private var hovering = false
@@ -31,8 +29,11 @@ struct ContentView: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .tint(accent)
-        .overlay { if hovering { RoundedRectangle(cornerRadius: 12).stroke(accent, lineWidth: 4) } }
+        .overlay {
+            if hovering {
+                RoundedRectangle(cornerRadius: 12).strokeBorder(Color.accentColor, lineWidth: 2)
+            }
+        }
         .dropDestination(for: URL.self) { urls, _ in
             guard let file = urls.first, file.isFileURL else { return false }
             app.openFile(file)

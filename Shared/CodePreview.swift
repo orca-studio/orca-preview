@@ -57,9 +57,9 @@ struct CodePreview: View {
         VStack(alignment: .leading, spacing: 20) {
             HStack(spacing: 14) {
                 Image(systemName: "chevron.left.forwardslash.chevron.right")
-                    .font(.system(size: 26, weight: .medium)).foregroundStyle(.teal)
+                    .font(.system(size: 26, weight: .medium)).foregroundStyle(.secondary)
                     .frame(width: 58, height: 58)
-                    .background(.teal.opacity(0.09), in: RoundedRectangle(cornerRadius: 13))
+                    .background(.quaternary, in: RoundedRectangle(cornerRadius: 13))
                 VStack(alignment: .leading, spacing: 6) {
                     Text(verbatim: url.lastPathComponent)
                         .font(.title2.weight(.semibold)).lineLimit(1).truncationMode(.middle)

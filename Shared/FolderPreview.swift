@@ -14,7 +14,7 @@ struct FolderPreview: View {
     @State private var usage: FolderUsage?
     @State private var scanning = true
     @State private var failed = false
-    private let colors: [Color] = [.teal, .blue, .indigo, .orange, .pink]
+    private let colors: [Color] = [.blue, .green, .indigo, .orange, .pink]
 
     init(url: URL, snapshot: FolderUsage? = nil) {
         self.url = url
