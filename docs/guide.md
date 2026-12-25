@@ -1,6 +1,6 @@
 # Orca Preview 使用指南
 
-[项目首页](../README.md) · [构建与测试](../CONTRIBUTING.md)
+[中文首页](../README_ZH.md) · [English](../README.md) · [构建与测试](../CONTRIBUTING.md)
 
 面向 macOS 13 及以上版本的菜单栏预览工具。用 Finder 空格键查看素材，编辑和导出交给 Agent。主应用标识为 `orca-studio.preview`。
 
