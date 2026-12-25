@@ -17,25 +17,25 @@ final class FinderController: NSObject, ObservableObject {
 
     var enabled: Bool { UserDefaults.standard.bool(forKey: Self.preference) }
     static var permissionPane: String {
-        if #available(macOS 27.3, *) { return "系统与 App 保护覆盖" }
-        return "辅助功能"
+        if #available(macOS 27.3, *) { return String(localized: "System & App Protection Override") }
+        return String(localized: "Accessibility")
     }
 
     static var permissionInstructions: String {
         if #available(macOS 27.3, *) {
-            return "在「\(permissionPane)」点 ＋，从「最近请求」选 Orca Preview，允许访问 Finder。"
+            return String(localized: "In \(permissionPane), click + and select Orca Preview under Recent Requests. Allow access to Finder.")
         }
-        return "在「隐私与安全性 → \(permissionPane)」中允许 Orca Preview 访问 Finder。"
+        return String(localized: "In Privacy & Security → \(permissionPane), allow Orca Preview to access Finder.")
     }
 
     var summary: String {
         switch state {
-        case .running: return "选中网页、音视频、代码或文件夹，按空格预览，按 ↑ ↓ 切换。"
+        case .running: return String(localized: "Select a web page, audio clip, video, source file or folder. Press Space to preview and ↑ or ↓ to switch items.")
         case .permission: return Self.permissionInstructions
-        case .unavailable: return "暂时无法连接 Finder。请检查「\(Self.permissionPane)」中的授权。"
-        case .openFailed: return "无法打开选中的文件。请尝试拖入文件。"
-        case .query: return "正在连接 Finder…"
-        default: return "开启后，Orca Preview 需要授权才能读取 Finder 选中项并响应空格键。"
+        case .unavailable: return String(localized: "Can’t connect to Finder. Check permissions in \(Self.permissionPane).")
+        case .openFailed: return String(localized: "Can’t open the selection. Try dragging the file here.")
+        case .query: return String(localized: "Connecting to Finder…")
+        default: return String(localized: "Orca Preview needs permission to read your selection and respond to the space bar in Finder.")
         }
     }
 

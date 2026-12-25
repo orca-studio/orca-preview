@@ -5,7 +5,7 @@ import AVFoundation
 @MainActor
 final class WaveformView: NSView, AVAudioPlayerDelegate {
     private let url: URL
-    private let label = NSTextField(labelWithString: "正在读取波形…")
+    private let label = NSTextField(labelWithString: String(localized: "Loading waveform…"))
     private var loading: Task<Void, Never>?
     private(set) var waveform: AudioWaveform?
     private(set) var player: AVAudioPlayer?
@@ -37,7 +37,7 @@ final class WaveformView: NSView, AVAudioPlayerDelegate {
             let result = try? await AudioWaveform.read(url)
             guard !Task.isCancelled, let self else { return }
             self.waveform = result
-            self.label.stringValue = result?.summary ?? "无法读取音频波形"
+            self.label.stringValue = result?.summary ?? String(localized: "Can’t read the audio waveform")
             self.needsDisplay = true
             if result != nil {
                 self.playIfReady()
@@ -182,7 +182,7 @@ final class WaveformView: NSView, AVAudioPlayerDelegate {
 
     private func playbackFailed() {
         stopPlayback()
-        label.stringValue = [waveform?.summary, "无法播放音频"].compactMap { $0 }.joined(separator: "  ·  ")
+        label.stringValue = [waveform?.summary, String(localized: "Can’t play audio")].compactMap { $0 }.joined(separator: "  ·  ")
     }
 
     private func stopPlayback(at position: Double? = nil) {

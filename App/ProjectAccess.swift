@@ -75,8 +75,8 @@ enum ProjectAccess {
         panel.directoryURL = entry.deletingLastPathComponent()
         panel.canChooseDirectories = true
         panel.canChooseFiles = false
-        panel.prompt = "信任并预览"
-        panel.message = "请选择包含此网页的项目文件夹。该目录内的网页将可运行 JavaScript，读取项目中的网页、媒体和数据文件。只信任自己的项目。"
+        panel.prompt = String(localized: "Trust and Preview")
+        panel.message = String(localized: "Select the project folder that contains this page. Pages in the folder can run JavaScript and read web pages, media and data files in the project. Only trust projects you control.")
         panel.beginSheetModal(for: window) { response in
             guard response == .OK, let url = panel.url else { return }
             let parts = url.standardizedFileURL.pathComponents
@@ -84,11 +84,11 @@ enum ProjectAccess {
                   !(parts[1] == "Users" && (parts.count == 3 || (parts.count == 4 &&
                     ["Desktop", "Documents", "Downloads", "Library", "Music", "Movies", "Pictures"].contains(parts[3])))),
                   LocalProject.contains(entry, in: url) else {
-                completion("请选择包含当前 HTML 的具体项目文件夹，避免授权整个桌面或下载目录。")
+                completion(String(localized: "Choose the specific project folder containing this HTML file. Avoid granting access to your entire Desktop or Downloads folder."))
                 return
             }
             do { try save(url); completion(nil) }
-            catch { completion("无法保存项目权限。请重新选择文件夹。") }
+            catch { completion(String(localized: "Couldn’t save project access. Select the folder again.")) }
         }
     }
 }

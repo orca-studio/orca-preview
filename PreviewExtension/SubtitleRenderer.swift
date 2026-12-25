@@ -27,7 +27,10 @@ enum SubtitleRenderer {
             if start < end { body += render(lines[start..<end]) }
             start = end + 1
         }
-        if body.isEmpty { body = "<p>字幕文件为空</p>" }
+        if body.isEmpty {
+            let message = String(localized: "This subtitle file is empty.")
+            body = "<p>\(HTMLSupport.escape(message))</p>"
+        }
         return HTMLSupport.page(bodyClass: "subtitles", body: body)
     }
 

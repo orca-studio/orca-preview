@@ -30,11 +30,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, Obse
     private var layout: PreviewLayout = .unavailable
     private lazy var options: NSTitlebarAccessoryViewController = {
         let button = NSButton(title: "", target: self, action: #selector(showOptions(_:)))
-        button.image = NSImage(systemSymbolName: "ellipsis.circle", accessibilityDescription: "预览选项")
+        button.image = NSImage(systemSymbolName: "ellipsis.circle", accessibilityDescription: String(localized: "Preview Options"))
         button.imagePosition = .imageOnly
         button.isBordered = false
         button.contentTintColor = .secondaryLabelColor
-        button.setAccessibilityLabel("预览选项")
+        button.setAccessibilityLabel(String(localized: "Preview Options"))
         button.frame = NSRect(x: 0, y: 0, width: 42, height: 22)
         let accessory = NSTitlebarAccessoryViewController()
         accessory.layoutAttribute = .right
@@ -67,22 +67,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, Obse
         let menu = NSMenu()
         let appMenu = NSMenu()
         menu.addItem(withTitle: "", action: nil, keyEquivalent: "").submenu = appMenu
-        appMenu.addItem(withTitle: "关于 Orca Preview", action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)), keyEquivalent: "")
-        appMenu.addItem(withTitle: "设置…", action: #selector(showSettings), keyEquivalent: ",").target = self
+        appMenu.addItem(withTitle: String(localized: "About Orca Preview"), action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)), keyEquivalent: "")
+        appMenu.addItem(withTitle: String(localized: "Settings…"), action: #selector(showSettings), keyEquivalent: ",").target = self
         appMenu.addItem(.separator())
-        appMenu.addItem(withTitle: "退出 Orca Preview", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
-        let fileMenu = NSMenu(title: "文件")
+        appMenu.addItem(withTitle: String(localized: "Quit Orca Preview"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        let fileMenu = NSMenu(title: String(localized: "File"))
         menu.addItem(withTitle: "", action: nil, keyEquivalent: "").submenu = fileMenu
-        fileMenu.addItem(withTitle: "打开…", action: #selector(chooseFile), keyEquivalent: "o").target = self
-        fileMenu.addItem(withTitle: "重新载入", action: #selector(reload), keyEquivalent: "r").target = self
+        fileMenu.addItem(withTitle: String(localized: "Open…"), action: #selector(chooseFile), keyEquivalent: "o").target = self
+        fileMenu.addItem(withTitle: String(localized: "Reload"), action: #selector(reload), keyEquivalent: "r").target = self
         fileMenu.addItem(.separator())
-        fileMenu.addItem(withTitle: "关闭", action: #selector(NSWindow.performClose(_:)), keyEquivalent: "w")
-        let edit = NSMenu(title: "编辑")
+        fileMenu.addItem(withTitle: String(localized: "Close"), action: #selector(NSWindow.performClose(_:)), keyEquivalent: "w")
+        let edit = NSMenu(title: String(localized: "Edit"))
         menu.addItem(withTitle: "", action: nil, keyEquivalent: "").submenu = edit
-        edit.addItem(withTitle: "剪切", action: #selector(NSText.cut(_:)), keyEquivalent: "x")
-        edit.addItem(withTitle: "复制", action: #selector(NSText.copy(_:)), keyEquivalent: "c")
-        edit.addItem(withTitle: "粘贴", action: #selector(NSText.paste(_:)), keyEquivalent: "v")
-        edit.addItem(withTitle: "全选", action: #selector(NSText.selectAll(_:)), keyEquivalent: "a")
+        edit.addItem(withTitle: String(localized: "Cut"), action: #selector(NSText.cut(_:)), keyEquivalent: "x")
+        edit.addItem(withTitle: String(localized: "Copy"), action: #selector(NSText.copy(_:)), keyEquivalent: "c")
+        edit.addItem(withTitle: String(localized: "Paste"), action: #selector(NSText.paste(_:)), keyEquivalent: "v")
+        edit.addItem(withTitle: String(localized: "Select All"), action: #selector(NSText.selectAll(_:)), keyEquivalent: "a")
         NSApp.mainMenu = menu
         statusItem = installStatusItem()
         monitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] event in
@@ -166,7 +166,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, Obse
         if session == nil { window.title = "Orca Preview" }
         options.isHidden = session == nil
         options.view.toolTip = session?.project?.root == nil && session?.kind == .html
-            ? "预览选项 · 信任项目以加载本地资源和脚本" : "预览选项"
+            ? String(localized: "Preview Options · Trust this project to load local files and scripts") : String(localized: "Preview Options")
         if shouldFit { fitWindow() }
         bringForward(window)
     }
@@ -227,7 +227,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, Obse
     private func indicateUpdate(for id: UUID) {
         guard let session, session.id == id, notice == nil else { return }
         let title = session.url.lastPathComponent
-        window.title = title + " · 已更新"
+        window.title = String(localized: "\(title) · Updated")
         updateTitle?.cancel()
         updateTitle = Task { [weak self] in
             do { try await Task.sleep(for: .seconds(3)) } catch { return }
@@ -262,7 +262,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, Obse
         controller.sizingOptions = [.preferredContentSize]
         let panel = NSWindow(contentViewController: controller)
         panel.styleMask = [.titled, .closable]
-        panel.title = guide ? "Orca Preview" : "Orca Preview 设置"
+        panel.title = guide ? "Orca Preview" : String(localized: "Orca Preview Settings")
         panel.isReleasedWhenClosed = false
         panel.delegate = self
         panel.setContentSize(controller.view.fittingSize)
@@ -313,7 +313,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, Obse
                     } catch {
                         guard !Task.isCancelled else { return }
                         self.loading = nil
-                        self.notice = "无法读取 \(url.lastPathComponent)，请检查文件编码。"
+                        self.notice = String(localized: "Can’t read \(url.lastPathComponent). Check the file encoding.")
                         if !automatic { self.present() }
                         return
                     }
@@ -342,7 +342,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, Obse
                 }
             }
         } catch {
-            notice = "无法预览 \(url.lastPathComponent)，请检查格式和文件权限。"
+            notice = String(localized: "Can’t preview \(url.lastPathComponent). Check the file format and permissions.")
             if !automatic { present() }
         }
     }
@@ -366,36 +366,36 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, Obse
 
     @objc private func showOptions(_ sender: NSButton) {
         guard let session else { return }
-        let menu = NSMenu(title: "预览选项")
+        let menu = NSMenu(title: String(localized: "Preview Options"))
         func add(_ title: String, _ action: Selector, key: String = "") {
             menu.addItem(withTitle: title, action: action, keyEquivalent: key).target = self
         }
         if let project = session.project {
             if let root = project.root {
-                let title = menu.addItem(withTitle: "已信任 · \(root.lastPathComponent)", action: nil, keyEquivalent: "")
+                let title = menu.addItem(withTitle: String(localized: "Trusted · \(root.lastPathComponent)"), action: nil, keyEquivalent: "")
                 title.toolTip = root.path
-                add("更换项目目录…", #selector(trust))
-                add("撤销项目信任", #selector(revoke))
+                add(String(localized: "Change Project Folder…"), #selector(trust))
+                add(String(localized: "Revoke Project Trust"), #selector(revoke))
             } else {
-                menu.addItem(withTitle: "静态预览 · 脚本已关闭", action: nil, keyEquivalent: "")
-                add("信任项目…", #selector(trust))
+                menu.addItem(withTitle: String(localized: "Static Preview · Scripts Off"), action: nil, keyEquivalent: "")
+                add(String(localized: "Trust Project…"), #selector(trust))
             }
         } else if session.kind == .movie {
-            add("播放或暂停", #selector(togglePlayback), key: "k")
+            add(String(localized: "Play or Pause"), #selector(togglePlayback), key: "k")
             menu.items.last?.keyEquivalentModifierMask = []
-            add("循环播放", #selector(toggleLoop))
+            add(String(localized: "Loop Playback"), #selector(toggleLoop))
             menu.items.last?.state = looping ? .on : .off
         }
         menu.addItem(.separator())
         if layout.rememberedSize() != nil {
-            add("恢复自动尺寸", #selector(resetSize))
+            add(String(localized: "Restore Automatic Size"), #selector(resetSize))
         }
         if session.kind != .folder {
-            add("自动刷新", #selector(toggleRefresh))
+            add(String(localized: "Auto Refresh"), #selector(toggleRefresh))
             menu.items.last?.state = autoRefresh ? .on : .off
         }
-        add("重新载入", #selector(reload), key: "r")
-        add("设置…", #selector(showSettings), key: ",")
+        add(String(localized: "Reload"), #selector(reload), key: "r")
+        add(String(localized: "Settings…"), #selector(showSettings), key: ",")
         let point = NSPoint(x: sender.bounds.maxX - menu.size.width - 6,
                             y: sender.isFlipped ? sender.bounds.maxY + 4 : sender.bounds.minY - 4)
         menu.popUp(positioning: nil, at: point, in: sender)

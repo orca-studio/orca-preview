@@ -50,11 +50,15 @@ struct AudioWaveform: Sendable {
         let tenths = (Double(position) * 10 / format.sampleRate).rounded()
         guard let ticks = Int64(exactly: tenths) else { throw CocoaError(.fileReadCorruptFile) }
         let duration = String(format: "%lld:%02lld.%lld", ticks / 600, ticks / 10 % 60, ticks % 10)
-        let channels = format.channelCount
-        let channelText = channels == 1 ? "单声道" : (channels == 2 ? "立体声" : "\(channels) 声道")
+        let channelText: String
+        switch format.channelCount {
+        case 1: channelText = String(localized: "Mono")
+        case 2: channelText = String(localized: "Stereo")
+        default: channelText = String(localized: "\(Int(format.channelCount)) channels")
+        }
         var parts = [duration, "\(Int(format.sampleRate)) Hz", channelText]
         let bits = file.fileFormat.streamDescription.pointee.mBitsPerChannel
-        if bits > 0 { parts.append("\(bits)-bit") }
+        if bits > 0 { parts.append(String(localized: "\(Int(bits))-bit")) }
         if let bytes = try? url.resourceValues(forKeys: [.fileSizeKey]).fileSize {
             parts.append(ByteCountFormatter.string(fromByteCount: Int64(bytes), countStyle: .file))
         }

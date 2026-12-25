@@ -14,6 +14,10 @@
 
 ## 快速试用
 
+| [网页分镜示例](../Tests/Project/scenes/intro.html) | [双语字幕示例](../Tests/Example.srt) |
+| --- | --- |
+| ![加载本地资源后的分镜网页](assets/html.png) | ![按时间码排列的双语字幕](assets/srt.png) |
+
 1. 打开 **Orca Preview**，点菜单栏中带虎鲸的放大镜。应用不显示 Dock 图标。首次普通启动会引导你设置 **Finder 空格预览**。已有设置会保留，登录启动和直接打开文件时都跳过引导。
 2. 点菜单顶部的 Finder 状态或 **设置…**，开启 **Finder 空格预览**。点 **打开系统设置**。macOS 27.3 及以上版本在「隐私与安全性 → 系统与 App 保护覆盖」（System & App Protection Override）点 **＋**，在「最近请求」中选择 Orca Preview，允许访问 Finder。较早版本在「辅助功能」中允许 Orca Preview。看到「Finder 空格预览已启用」后，在普通 Finder 窗口里选中一个文件按空格。
 3. **↑ / ↓** 连续切换，**空格** 或 **Esc** 关闭预览。视频自动播放，**K** 切换播放和暂停，**← / →** 暂停并逐帧移动。点预览窗口标题栏的 **…** 可管理当前文件的选项。

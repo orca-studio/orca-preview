@@ -4,7 +4,7 @@ import AVKit
 final class MediaPreview: NSView {
     let player: AVPlayer
     private let controls = AVPlayerView()
-    private let message = NSTextField(wrappingLabelWithString: "正在载入…")
+    private let message = NSTextField(wrappingLabelWithString: String(localized: "Loading…"))
     private var observation: NSKeyValueObservation?
     private var ending: NSObjectProtocol?
     var looping = false
@@ -54,7 +54,7 @@ final class MediaPreview: NSView {
                     if resume?.playing ?? autoplay { self.player.play() }
                     onReady?()
                 case .failed:
-                    self.message.stringValue = "无法播放此文件，请检查文件是否完整或转为 H.264 / AAC。"
+                    self.message.stringValue = String(localized: "Can’t play this file. Check that it’s complete or convert it to H.264 with AAC audio.")
                 default: break
                 }
             }

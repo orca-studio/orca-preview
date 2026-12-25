@@ -24,7 +24,7 @@ func checkCodePreview(_ window: NSWindow) async throws {
     try Smoke.check(editors.map(\.name) == ["VS Code", "Zed"] && editors[1].application.lastPathComponent == "Zed",
                     "Only detected editors appear, VS Code and Zed first")
     let fallback = CodeEditor.installed(for: sample) { $0 == "com.apple.TextEdit" ? folder : nil }
-    try Smoke.check(fallback.map(\.name) == ["文本编辑"] && CodeEditor.installed(for: sample) { _ in nil }.isEmpty,
+    try Smoke.check(fallback.map(\.name) == [Smoke.chinese ? "文本编辑" : "TextEdit"] && CodeEditor.installed(for: sample) { _ in nil }.isEmpty,
                     "TextEdit fallback and no phantom apps")
     let preview = CodePreview(url: sample)
     try Smoke.check(preview.url == sample && preview.summary.contains("Python") &&
