@@ -6,7 +6,7 @@
 
 [Website](https://preview.orca-studio.cn) · [Simplified Chinese](README_ZH.md) · [Build from source](#build-from-source) · [Issues](https://github.com/orca-studio/orca-preview/issues)
 
-Check a storyboard, listen to a voiceover, read the subtitles, then step through the final cut. Orca Preview lives in the Mac menu bar and lets you move through those files with the arrow keys.
+Check a storyboard, listen to a voiceover, read the subtitles, then step through the final cut. Use the arrow keys in Finder to move through previews. For longer reads, open the main window from the menu bar or your terminal.
 
 Leave an Orca window open while your agent changes a stylesheet or exports a new video to the same path. The preview refreshes automatically and tries to keep your place.
 
@@ -40,6 +40,30 @@ Xcode fetches Swift packages on the first build. Fresh checkouts use ad hoc sign
 1. **Open a file.** Click the orca icon in the menu bar and choose **Open File…**. Select [Example.srt](Tests/Example.srt) to preview subtitles without granting Finder access.
 2. **Preview from Finder.** In **Settings…**, turn on **Finder Spacebar Preview** and follow the macOS permission prompt. Select a video in Finder and press **Space**. Use **↑ / ↓** to switch files and **Space** or **Esc** to close the preview.
 3. **Watch a page update.** Open [intro.html](Tests/Project/scenes/intro.html). Click the **…** button, choose **Trust Project…** and select `Tests/Project`. Change `fps` in [scene.json](Tests/Project/assets/scene.json) from 24 to 30 and save. The frame rate updates in the open preview.
+
+## Read a file from your terminal
+
+The main window has a collapsible outline, file history, search (⌘F), zoom and sharing. It appears in the Dock while open. Finder Space uses a separate, temporary preview. Close the main window with ⌘W to return to the menu bar.
+
+To use the bundled command, keep the app in a stable location. The example assumes you installed it in `~/Applications` and have `~/.local/bin` on your PATH.
+
+```sh
+mkdir -p ~/.local/bin
+ln -s "$HOME/Applications/Orca Preview.app/Contents/Helpers/orca-preview" ~/.local/bin/orca-preview
+orca-preview README.md
+```
+
+### Warp
+
+Choose **$EDITOR** for file links under **Settings → Code → Editor and Code Review**. Turn off Warp’s built-in Markdown viewer for those links. With the Zed CLI installed, add the following after any existing editor settings in `~/.zshrc` and open a new Warp tab.
+
+```sh
+if [[ "${TERM_PROGRAM:-}" == WarpTerminal && -x "$HOME/.local/bin/orca-preview" ]]; then
+  export EDITOR="$HOME/.local/bin/orca-preview"
+fi
+```
+
+⌘-click a local file path. Markdown, HTML, audio, video, subtitles and JSON open in Orca. Code, directories and unknown paths go to `zed`, including source locations like `main.py:42`. Other programs in the same shell also inherit `$EDITOR`. Keep a dedicated editor configured for commands that require saving changes. Use `orca-preview -- FILE` to force a preview, or `orca-preview --editor FILE` to try routing without changing your shell.
 
 ## Language
 

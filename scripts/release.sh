@@ -61,7 +61,7 @@ ORCA_SIGN_IDENTITY="$identity" ORCA_DEVELOPMENT_TEAM="$team" \
     DEPLOYMENT_POSTPROCESSING=YES STRIP_INSTALLED_PRODUCT=YES STRIP_STYLE=debugging
 
 app="$PWD/.build/Build/Products/Release/Orca Preview.app"
-for bundle in "$app" "$app/Contents/Helpers/Orca Preview Finder.app" "$app/Contents/PlugIns/OrcaPreviewExtension.appex"; do
+for bundle in "$app" "$app/Contents/Helpers/orca-preview" "$app/Contents/Helpers/Orca Preview Finder.app" "$app/Contents/PlugIns/OrcaPreviewExtension.appex"; do
     signature=$(codesign -dvv "$bundle" 2>&1)
     entitlements=$(codesign -d --entitlements - --xml "$bundle" 2>/dev/null)
     if [[ "$signature" != *"Authority=Developer ID Application: "* || "$signature" != *"Timestamp="* \

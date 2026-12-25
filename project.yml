@@ -44,6 +44,12 @@ targets:
         LSUIElement: true
         NSPrincipalClass: NSApplication
         UTImportedTypeDeclarations:
+          - UTTypeIdentifier: net.daringfireball.markdown
+            UTTypeDescription: Markdown
+            UTTypeConformsTo: [public.plain-text]
+            UTTypeTagSpecification:
+              public.filename-extension: [md, markdown]
+              public.mime-type: [text/markdown, text/x-markdown]
           - UTTypeIdentifier: orca-studio.preview.subrip
             UTTypeDescription: SubRip subtitles
             UTTypeConformsTo: [public.plain-text]
@@ -51,6 +57,10 @@ targets:
               public.filename-extension: [srt]
               public.mime-type: [application/x-subrip]
         CFBundleDocumentTypes:
+          - CFBundleTypeName: Markdown
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Alternate
+            LSItemContentTypes: [net.daringfireball.markdown, public.markdown, net.ia.markdown, com.unknown.md]
           - CFBundleTypeName: Folder
             CFBundleTypeRole: Viewer
             LSHandlerRank: None
@@ -83,12 +93,29 @@ targets:
       - package: Markdown
         product: Markdown
       - target: OrcaPreviewExtension
+      - target: OrcaPreviewCLI
+        embed: true
+        codeSign: true
+        copy:
+          destination: wrapper
+          subpath: Contents/Helpers
       - target: FinderBridge
         embed: true
         codeSign: true
         copy:
           destination: wrapper
           subpath: Contents/Helpers
+  OrcaPreviewCLI:
+    type: tool
+    platform: macOS
+    productName: orca-preview
+    sources: [CLI, Shared/PreviewKind.swift]
+    settings:
+      base:
+        PRODUCT_NAME: orca-preview
+        PRODUCT_BUNDLE_IDENTIFIER: orca-studio.preview.cli
+        SKIP_INSTALL: YES
+        ENABLE_APP_SANDBOX: NO
   FinderBridge:
     productName: "Orca Preview Finder"
     type: application

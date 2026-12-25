@@ -18,7 +18,7 @@ brew install xcodegen ffmpeg
 ./Tests/smoke.sh
 ```
 
-The build script runs XcodeGen and builds the Release scheme for the current Mac. It checks the app, extension and helper with `Tests/check-bundle.sh`. It does not install the app, change Finder permissions or publish binaries.
+The build script runs XcodeGen and builds the Release scheme for the current Mac. It checks the app, extension, CLI and helper with `Tests/check-bundle.sh`. It does not install the app, change Finder permissions or publish binaries.
 
 The smoke suite generates silent audio and synthetic video in a temporary directory. FFmpeg needs libx264, libx265 and libmp3lame. The suite exercises WebKit and AVPlayer in a sandboxed test app. Run it from a logged-in macOS session. Finder selections are simulated.
 
@@ -34,7 +34,7 @@ git config --local orcapreview.developmentTeam '<10-character team ID>'
 ./scripts/build-local.sh
 ```
 
-You can also set `ORCA_SIGN_IDENTITY` and `ORCA_DEVELOPMENT_TEAM` in the environment. If either is configured, the script requires a matching identity and verifies all three signatures. Use a consistent location such as `~/Applications/Orca Preview.app` before granting Finder access or enabling launch at login. Quit any existing copy before replacing it.
+You can also set `ORCA_SIGN_IDENTITY` and `ORCA_DEVELOPMENT_TEAM` in the environment. If either is configured, the script requires a matching identity and verifies all four signatures. Use a consistent location such as `~/Applications/Orca Preview.app` before granting Finder access or enabling launch at login. Quit any existing copy before replacing it.
 
 ## Releasing
 

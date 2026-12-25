@@ -38,9 +38,9 @@ cat > "$app/Contents/Info.plist" <<'PLIST'
 <key>LSUIElement</key><true/>
 </dict></plist>
 PLIST
-xcrun swiftc -parse-as-library Shared/*.swift App/ProjectAccess.swift FinderBridge/FinderSelection.swift \
+xcrun swiftc -parse-as-library Shared/*.swift CLI/Route.swift App/ProjectAccess.swift FinderBridge/FinderSelection.swift \
     App/OrcaPreviewApp.swift App/ContentView.swift App/FinderController.swift App/LoginItem.swift \
-    App/MenuBar.swift App/SettingsView.swift \
+    App/MenuBar.swift App/SettingsView.swift App/PreviewWindow.swift App/ReaderTools.swift \
     PreviewExtension/HTMLSupport.swift PreviewExtension/SubtitleRenderer.swift PreviewExtension/JSONRenderer.swift \
     Tests/*.swift -o "$bin/Smoke"
 codesign -s - --force --entitlements App/App.entitlements "$app"

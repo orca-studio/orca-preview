@@ -52,6 +52,7 @@ struct Smoke {
         window.setFrameOrigin(NSPoint(x: -15000, y: -15000))
         window.orderFrontRegardless()
         try await checkMenuBar(window)
+        try await checkReader()
         for config in [plain, project] {
             let view = WebPreview(project: config)
             window.contentView = view

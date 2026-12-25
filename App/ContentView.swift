@@ -2,29 +2,38 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 struct ContentView: View {
-    @ObservedObject var app: AppDelegate
+    @ObservedObject var preview: PreviewWindow
     @State private var hovering = false
 
     var body: some View {
         VStack(spacing: 0) {
-            if let session = app.session {
-                PreviewSurface(app: app, session: session, looping: app.looping)
+            if let session = preview.session {
+                PreviewSurface(preview: preview, session: session, looping: preview.looping)
                     .id(session.id).frame(maxWidth: .infinity, maxHeight: .infinity)
-            } else if let message = app.notice {
+            } else if let message = preview.notice {
                 VStack(spacing: 14) {
                     Image(systemName: "doc.badge.ellipsis").font(.title)
                     Text(message).multilineTextAlignment(.center)
-                    Button("Open Another File…", action: app.chooseFile)
+                    Button("Open Another File…", action: preview.app.chooseFile)
                 }
                 .padding(20)
+            } else if preview.isReader {
+                VStack(spacing: 12) {
+                    Image(nsImage: NSApp.applicationIconImage)
+                        .resizable().frame(width: 96, height: 96).accessibilityHidden(true)
+                    Text("Orca Preview").font(.largeTitle.weight(.semibold))
+                    Text("Drop a file or folder here to preview it.").foregroundStyle(.secondary)
+                    Button("Open File…", action: preview.app.chooseFile)
+                        .controlSize(.large).padding(.top, 6)
+                }
             }
-            if app.session != nil, let notice = app.notice {
+            if preview.session != nil, let notice = preview.notice {
                 Divider()
                 HStack {
                     Image(systemName: "info.circle")
                     Text(notice).lineLimit(2)
                     Spacer()
-                    Button { app.notice = nil } label: { Image(systemName: "xmark").accessibilityLabel("Dismiss") }.buttonStyle(.plain)
+                    Button { preview.notice = nil } label: { Image(systemName: "xmark").accessibilityLabel("Dismiss") }.buttonStyle(.plain)
                 }.padding(12).background(.regularMaterial)
             }
         }
@@ -36,14 +45,14 @@ struct ContentView: View {
         }
         .dropDestination(for: URL.self) { urls, _ in
             guard let file = urls.first, file.isFileURL else { return false }
-            app.openFile(file)
+            preview.app.openFile(file)
             return true
         } isTargeted: { hovering = $0 }
     }
 }
 
 private struct PreviewSurface: NSViewRepresentable {
-    let app: AppDelegate
+    let preview: PreviewWindow
     let session: PreviewSession
     var looping: Bool
 
@@ -61,18 +70,21 @@ private struct PreviewSurface: NSViewRepresentable {
         }
         if session.kind == .audio {
             let waveform = WaveformView(url: session.url, onReady: session.onReady)
-            app.audio = waveform
+            preview.audio = waveform
             return waveform
         }
         if session.project != nil || session.documentHTML != nil {
             let page = WebPreview(project: session.project, watcher: session.watcher)
-            page.report = { [weak app] message in app?.notice = message }
-            app.web = page
+            page.report = { [weak preview] message in preview?.notice = message }
+            preview.web = page
+            if let tools = preview.tools {
+                page.web.pageZoom = tools.zoom
+            }
             page.start(html: session.documentHTML, scrollY: session.scrollY, onReady: session.onReady)
             return page
         }
         let movie = MediaPreview(url: session.url, autoplay: true, resume: session.playback, onReady: session.onReady)
-        app.media = movie
+        preview.media = movie
         return movie
     }
 

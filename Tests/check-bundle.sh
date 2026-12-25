@@ -4,6 +4,10 @@ cd "$(dirname "$0")/.."
 app="${1:-$PWD/.build/Build/Products/Release/Orca Preview.app}"
 helper="$app/Contents/Helpers/Orca Preview Finder.app"
 codesign --verify --strict --deep "$app"
+cli="$app/Contents/Helpers/orca-preview"
+"$cli" --help | grep -q 'orca-preview --editor'
+codesign --verify --strict "$cli"
+echo "✓ Bundled orca-preview command is signed and executable"
 cmp "$app/Contents/Resources/Orca.icns" "$helper/Contents/Resources/Orca.icns"
 # On newer macOS versions the layered icon comes from the asset catalog.
 for bundle in "$app" "$helper"; do
@@ -50,6 +54,10 @@ for url in [root, ext] {
 print("✓ App and Quick Look include English and Simplified Chinese")
 let required = Set(["public.python-script", "com.netscape.javascript-source", "public.source-code"])
 guard let declarations = Bundle(url: root)?.infoDictionary?["CFBundleDocumentTypes"] as? [[String: Any]],
+      let markdown = declarations.first(where: { $0["CFBundleTypeName"] as? String == "Markdown" }),
+      markdown["CFBundleTypeRole"] as? String == "Viewer",
+      markdown["LSHandlerRank"] as? String == "Alternate",
+      (markdown["LSItemContentTypes"] as? [String])?.contains("net.daringfireball.markdown") == true,
       let code = declarations.first(where: { $0["CFBundleTypeName"] as? String == "Source code" }),
       code["LSHandlerRank"] as? String == "None",
       let types = code["LSItemContentTypes"] as? [String], required.isSubset(of: types),
@@ -59,3 +67,20 @@ guard let declarations = Bundle(url: root)?.infoDictionary?["CFBundleDocumentTyp
 else { print("Inconsistent source code preview types"); exit(1) }
 print("✓ App and Quick Look declare common source types without requesting default handler status")
 ' "$app" "$helper"
+
+# Verify that editor fallback passes a source location as one argument
+# through the installed command, without opening an editor during a build.
+temp=$(mktemp -d "${TMPDIR%/}/orca-cli.XXXXXXXX")
+trap '/bin/rm -r "$temp"' EXIT
+ln -s "$cli" "$temp/orca-preview"
+cat > "$temp/zed" <<'STUB'
+#!/bin/bash
+[[ $# == 1 ]] || exit 1
+printf '%s\n' "$1"
+STUB
+chmod +x "$temp/zed"
+sourceFile="$temp/Source #1 + 测试.py"
+touch "$sourceFile"
+location="$sourceFile:42:9"
+[[ "$(PATH="$temp:$PATH" EDITOR="$temp/orca-preview" "$temp/orca-preview" "$location")" == "$location" ]]
+echo "✓ Editor routing preserves the source path and location"

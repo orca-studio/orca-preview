@@ -6,7 +6,7 @@
 
 [官网](https://preview.orca-studio.cn) · [英文版](README.md) · [使用指南](docs/guide.md) · [从源码构建](#build-from-source) · [反馈问题](https://github.com/orca-studio/orca-preview/issues)
 
-做一条视频时，你可能刚看完网页分镜，又要试听配音、核对字幕，再回到成片看一个转场。Orca Preview 常驻 Mac 菜单栏。在 Finder 里选中素材，按一次空格，用方向键接着看。
+做一条视频时，你可能刚看完网页分镜，又要试听配音、核对字幕，再回到成片看一个转场。在 Finder 选中素材，按一次空格，用方向键接着看。要读长文，可以从菜单栏或终端打开主窗口。
 
 让 Agent 修改网页的样式，或者重新导出视频。只要它写回同一路径，Orca 的预览窗口就会自动更新，并尽量保留阅读或播放位置。
 
@@ -44,6 +44,30 @@ open ".build/Build/Products/Release/Orca Preview.app"
 1. **打开文件。** 点击菜单栏带虎鲸的放大镜，选择「打开文件…」，用 [Example.srt](Tests/Example.srt) 试读字幕。这一步无需授权访问 Finder。
 2. **在 Finder 中预览。** 打开「设置…」，开启「Finder 空格预览」，按 macOS 提示授权。在 Finder 选中一个视频，按 **空格** 打开，用 **↑ / ↓** 切换文件，按 **空格** 或 **Esc** 关闭。
 3. **查看网页更新。** 打开 [intro.html](Tests/Project/scenes/intro.html)，点「… → 信任项目…」，选择 `Tests/Project`。把 [scene.json](Tests/Project/assets/scene.json) 里的 `fps` 从 24 改成 30 并保存。预览窗口里的帧率会随之更新。
+
+## 从终端打开文件
+
+主窗口提供可折叠的大纲、文件历史、文内搜索（⌘F）、缩放和分享。主窗口打开时会显示 Dock 图标，按 ⌘W 关闭后回到菜单栏。Finder 空格预览使用独立窗口，不会替换正在阅读的文档。
+
+命令行工具随应用一起安装。如果已将应用放到 `~/Applications`，且 `~/.local/bin` 在 PATH 中，可运行以下命令。
+
+```sh
+mkdir -p ~/.local/bin
+ln -s "$HOME/Applications/Orca Preview.app/Contents/Helpers/orca-preview" ~/.local/bin/orca-preview
+orca-preview README_ZH.md
+```
+
+### 在 Warp 里使用
+
+在 Warp 设置的代码编辑器选项里，将文件链接的打开方式设为 **$EDITOR**，关闭默认使用内置 Markdown 阅读器的选项。安装 Zed 命令行工具后，把下面这段放在 `~/.zshrc` 已有的编辑器设置之后，再打开新的 Warp 标签页。
+
+```sh
+if [[ "${TERM_PROGRAM:-}" == WarpTerminal && -x "$HOME/.local/bin/orca-preview" ]]; then
+  export EDITOR="$HOME/.local/bin/orca-preview"
+fi
+```
+
+按住 ⌘ 点击本地路径，Markdown、HTML、音视频、字幕和 JSON 会交给 Orca。代码、目录和未知路径交给 `zed`，保留 `main.py:42` 这样的行号。同一会话里的其他程序也会继承 `$EDITOR`，需要保存修改的命令请单独指定编辑器。可以用 `orca-preview -- 文件路径` 强制预览，也可以用 `orca-preview --editor 文件路径` 单次测试分流。
 
 ## 界面语言
 

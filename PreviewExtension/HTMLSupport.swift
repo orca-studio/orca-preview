@@ -35,6 +35,28 @@ enum HTMLSupport {
         """
     }
 
+    /// Applied only to generated reader documents. Project HTML controls its own layout.
+    static func readerPage(_ html: String) -> String {
+        let styles = """
+        <style>
+        body.markdown {
+          box-sizing: border-box; margin: auto; max-width: 920px;
+          padding: 32px clamp(24px, 5vw, 54px) 72px; font-size: 16px; line-height: 1.65;
+          overflow-wrap: anywhere;
+        }
+        .markdown h1, .markdown h2 { border: 0; padding: 0; line-height: 1.3; }
+        .markdown h1 { margin: 0 0 0.85em; }
+        .markdown h2 { margin: 1.6em 0 0.5em; }
+        .markdown :is(h1,h2,h3,h4,h5,h6) { scroll-margin-top: 26px; }
+        .markdown code { font-size: 0.88em; }
+        .markdown pre { border: 0; border-radius: 16px; padding: 18px; white-space: pre-wrap; }
+        .markdown table { font-size: 0.94em; }
+        .markdown th { white-space: nowrap; }
+        </style>
+        """
+        return html.replacingOccurrences(of: "</head>", with: styles + "</head>")
+    }
+
     static let css = """
     :root {
       --fg: #1f2328; --bg: #ffffff; --muted: #656d76; --border: #d1d9e0;

@@ -31,7 +31,7 @@ if [[ "$identity" == "-" ]]; then exit 0; fi
 
 temp=$(mktemp -d "${TMPDIR:-/tmp}/orca-cert.XXXXXXXX")
 trap '/bin/rm -r "$temp"' EXIT
-for bundle in "$app" "$app/Contents/Helpers/Orca Preview Finder.app" "$app/Contents/PlugIns/OrcaPreviewExtension.appex"; do
+for bundle in "$app" "$app/Contents/Helpers/orca-preview" "$app/Contents/Helpers/Orca Preview Finder.app" "$app/Contents/PlugIns/OrcaPreviewExtension.appex"; do
     codesign -d --extract-certificates="$temp/cert" "$bundle"
     actual=$(shasum -a 1 "$temp/cert0" | awk '{print toupper($1)}')
     actualTeam=$(codesign -dv "$bundle" 2>&1 | sed -n 's/^TeamIdentifier=//p')

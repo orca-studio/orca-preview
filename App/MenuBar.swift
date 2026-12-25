@@ -51,6 +51,7 @@ extension AppDelegate: NSMenuDelegate {
             .withSymbolConfiguration(.init(pointSize: 9, weight: .regular).applying(.init(paletteColors: [tint])))
         status.toolTip = finder.summary
         menu.addItem(.separator())
+        _ = add(String(localized: "Open Main Window"), #selector(showMainWindow), key: "n")
         _ = add(String(localized: "Open File…"), #selector(chooseFile), key: "o")
         menu.addItem(.separator())
         add(String(localized: "Auto Refresh"), #selector(toggleRefresh)).state = autoRefresh ? .on : .off
