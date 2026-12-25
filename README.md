@@ -4,7 +4,7 @@
 
 **在 Finder 按下空格，查看 Agent 刚改好的文件。**
 
-[官网](https://preview.orca-studio.cn) · [English](README.en.md) · [使用指南](docs/guide.md) · [从源码构建](#build-from-source) · [反馈问题](https://github.com/orca-studio/orca-preview/issues)
+[官网](https://preview.orca-studio.cn) · [English](README_EN.md) · [使用指南](docs/guide.md) · [从源码构建](#build-from-source) · [反馈问题](https://github.com/orca-studio/orca-preview/issues)
 
 做一条视频时，你可能刚看完网页分镜，又要试听配音、核对字幕，再回到成片看一个转场。Orca Preview 常驻 Mac 菜单栏。在 Finder 里选中素材，按一次空格，用方向键接着看。
 
@@ -25,7 +25,9 @@
 | 文件夹 | 查看估算的磁盘占用、文件数量，以及占用最大的五个直属文件或子目录。 |
 | 源代码 | 查看语言、大小和修改时间，按需交给已安装的 VS Code、Zed 等编辑器。 |
 
-## Build from source
+<a id="build-from-source"></a>
+
+## 从源码构建
 
 当前提供源码，尚未发布签名和公证的安装包。应用运行于 **macOS 13 及以上**，构建需要完整的 Xcode 26 或更高版本和 [XcodeGen](https://github.com/yonaskolb/XcodeGen)。
 
