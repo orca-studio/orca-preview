@@ -36,6 +36,20 @@ git config --local orcapreview.developmentTeam '<10-character team ID>'
 
 You can also set `ORCA_SIGN_IDENTITY` and `ORCA_DEVELOPMENT_TEAM` in the environment. If either is configured, the script requires a matching identity and verifies all three signatures. Use a consistent location such as `~/Applications/Orca Preview.app` before granting Finder access or enabling launch at login. Quit any existing copy before replacing it.
 
+## Releasing
+
+Maintainers build the installer on an Apple silicon Mac with a Developer ID Application certificate. Set the team ID as described above and save the notary credentials once.
+
+```sh
+xcrun notarytool store-credentials orca --apple-id '<Apple ID>' --team-id '<10-character team ID>'
+```
+
+1. Update `MARKETING_VERSION` and `CURRENT_PROJECT_VERSION` in `project.yml`. Commit and push the change.
+2. Run `./scripts/release.sh --cask ../homebrew-tap/Casks/orca-preview.rb`. It signs and notarizes the app and `dist/Orca-Preview.dmg`, adds dependency licenses to the DMG and writes the version and checksum to the cask.
+3. Run the `gh release create` command that the script prints. Then commit and push the cask.
+
+Use `--skip-notarize` to rehearse without contacting the notary service. Set `NOTARY_PROFILE` for a different credential profile, or `ORCA_RELEASE_IDENTITY` to choose between several certificates. The script does not publish anything.
+
 ## Code map
 
 | Directory | Responsibility |
