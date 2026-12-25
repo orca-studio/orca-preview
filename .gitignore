@@ -1,0 +1,23 @@
+# Xcode / build
+.build/
+DerivedData/
+*.xcodeproj/xcuserdata/
+*.xcodeproj/project.xcworkspace/xcuserdata/
+xcuserdata/
+*.xcworkspace/xcshareddata/swiftpm/Package.resolved
+
+# XcodeGen output — regenerate with `xcodegen generate`
+OrcaPreview.xcodeproj/
+
+# macOS
+.DS_Store
+
+# Local signing material
+*.p12
+*.p8
+*.pem
+*.key
+*.mobileprovision
+*.provisionprofile
+.env
+.env.*

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="sea" cx=".39" cy=".39" r=".63">
+      <stop stop-color="#52f3de"/>
+      <stop offset=".58" stop-color="#1acfc7"/>
+      <stop offset=".82" stop-color="#0489a6"/>
+      <stop offset="1" stop-color="#064069"/>
+    </radialGradient>
+    <linearGradient id="glint" x1="0" y1="0" x2=".45" y2=".95">
+      <stop stop-color="white" stop-opacity=".95"/>
+      <stop offset=".5" stop-color="#deffff" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#deffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <circle cx="440" cy="440" r="270" fill="url(#sea)"/>
+  <path fill="url(#glint)" d="M220 427 C222 306 332 199 459 216 C521 224 505 255 453 264 C327 287 259 355 220 427Z"/>
+</svg>

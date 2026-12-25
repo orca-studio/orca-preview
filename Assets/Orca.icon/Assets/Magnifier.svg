@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="pearl" x1=".2" y1=".1" x2=".8" y2=".95">
+      <stop stop-color="#ffffff"/>
+      <stop offset=".44" stop-color="#e7ffff"/>
+      <stop offset=".72" stop-color="#b1e8f0"/>
+      <stop offset="1" stop-color="#f5ffff"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#pearl)" fill-rule="evenodd" d="
+    M440 120 A320 320 0 0 1 704 621
+    Q698 630 707 639 L876 801
+    A56 56 0 0 1 797 880 L635 711
+    Q627 703 617 709 A320 320 0 1 1 440 120 Z
+    M440 191 A249 249 0 1 0 440 689 A249 249 0 1 0 440 191 Z"/>
+</svg>

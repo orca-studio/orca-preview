@@ -1,0 +1,132 @@
+name: OrcaPreview
+options:
+  bundleIdPrefix: orca-studio
+  deploymentTarget:
+    macOS: "13.0"
+  createIntermediateGroups: true
+  minimumXcodeGenVersion: "2.35.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "2"
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_HARDENED_RUNTIME: YES
+    SWIFT_STRICT_CONCURRENCY: minimal
+packages:
+  Markdown:
+    url: https://github.com/apple/swift-markdown.git
+    from: "0.4.0"
+targets:
+  OrcaPreview:
+    type: application
+    productName: &appName "Orca Preview"
+    platform: macOS
+    sources:
+      - App
+      - Assets/Orca.icon
+      - Assets/OrcaPreviewMenuTemplate.svg
+      - Shared
+      - PreviewExtension/DocumentRenderer.swift
+      - PreviewExtension/HTMLSupport.swift
+      - PreviewExtension/JSONRenderer.swift
+      - PreviewExtension/MarkdownRenderer.swift
+      - PreviewExtension/SubtitleRenderer.swift
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: "$(PRODUCT_NAME)"
+        CFBundleIconFile: Orca
+        CFBundleIconName: Orca
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        LSApplicationCategoryType: public.app-category.utilities
+        LSUIElement: true
+        NSPrincipalClass: NSApplication
+        UTImportedTypeDeclarations:
+          - UTTypeIdentifier: orca-studio.preview.subrip
+            UTTypeDescription: SubRip subtitles
+            UTTypeConformsTo: [public.plain-text]
+            UTTypeTagSpecification:
+              public.filename-extension: [srt]
+              public.mime-type: [application/x-subrip]
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: Folder
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: None
+            LSItemContentTypes: [public.folder]
+          - CFBundleTypeName: Web page
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Alternate
+            LSItemContentTypes: [public.html]
+          - CFBundleTypeName: Video
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Alternate
+            LSItemContentTypes: [public.mpeg-4, com.apple.quicktime-movie, com.apple.m4v-video]
+          - CFBundleTypeName: Audio
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Alternate
+            LSItemContentTypes: [com.microsoft.waveform-audio, public.mp3, public.mpeg-4-audio]
+          - CFBundleTypeName: Source code
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: None
+            LSItemContentTypes: [public.source-code, public.python-script, com.netscape.javascript-source, org.nodejs.cjs, public.typescript, com.microsoft.typescript, public.tsx, public.swift-source, public.shell-script, public.css]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: orca-studio.preview
+        PRODUCT_NAME: *appName
+        PRODUCT_MODULE_NAME: OrcaPreview
+        ASSETCATALOG_COMPILER_APPICON_NAME: Orca
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_ENTITLEMENTS: App/App.entitlements
+    dependencies:
+      - package: Markdown
+        product: Markdown
+      - target: OrcaPreviewExtension
+      - target: FinderBridge
+        embed: true
+        codeSign: true
+        copy:
+          destination: wrapper
+          subpath: Contents/Helpers
+  FinderBridge:
+    productName: "Orca Preview Finder"
+    type: application
+    platform: macOS
+    sources: [FinderBridge, Shared/PreviewKind.swift, Assets/Orca.icon]
+    info:
+      path: FinderBridge/Info.plist
+      properties:
+        # macOS resolves the localized display name only when this base
+        # value matches the on-disk bundle name.
+        CFBundleDisplayName: "$(PRODUCT_NAME)"
+        CFBundleName: *appName
+        CFBundleIconFile: Orca
+        CFBundleIconName: Orca
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        LSUIElement: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: orca-studio.preview.finder
+        PRODUCT_NAME: "Orca Preview Finder"
+        PRODUCT_MODULE_NAME: FinderBridge
+        ASSETCATALOG_COMPILER_APPICON_NAME: Orca
+        GENERATE_INFOPLIST_FILE: NO
+        SKIP_INSTALL: YES
+        ENABLE_APP_SANDBOX: NO
+  OrcaPreviewExtension:
+    type: app-extension
+    platform: macOS
+    sources:
+      - PreviewExtension
+      - Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: orca-studio.preview.quicklook
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: PreviewExtension/Info.plist
+        CODE_SIGN_ENTITLEMENTS: PreviewExtension/PreviewExtension.entitlements
+    dependencies:
+      - package: Markdown
+        product: Markdown

@@ -1,0 +1,36 @@
+{
+  "fill": {
+    "automatic-gradient": "extended-srgb:0.00392,0.20000,0.32549,1.00000"
+  },
+  "groups": [
+    {
+      "name": "Magnifier",
+      "layers": [
+        { "image-name": "Magnifier.svg", "name": "Glass rim and handle" }
+      ],
+      "shadow": { "kind": "neutral", "opacity": 0.48 },
+      "specular": true,
+      "translucency": { "enabled": true, "value": 0.14 }
+    },
+    {
+      "name": "Lens",
+      "layers": [
+        { "image-name": "Orca.svg", "name": "Dorsal fin" },
+        { "image-name": "Lens.svg", "name": "Water" }
+      ],
+      "shadow": { "kind": "neutral", "opacity": 0.25 },
+      "specular": true,
+      "translucency": { "enabled": false, "value": 0 }
+    },
+    {
+      "name": "Swell",
+      "layers": [
+        { "image-name": "Wave.svg", "name": "Tide" }
+      ],
+      "shadow": { "kind": "neutral", "opacity": 0.18 },
+      "specular": true,
+      "translucency": { "enabled": true, "value": 0.1 }
+    }
+  ],
+  "supported-platforms": { "squares": "shared" }
+}
