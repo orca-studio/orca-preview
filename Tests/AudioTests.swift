@@ -29,7 +29,7 @@ func checkAudio(_ assets: URL, window: NSWindow) async throws {
         if name == "long.wav" {
             try Smoke.check(audio.summary.contains("2:10") && audio.summary.contains("48000 Hz") &&
                             audio.summary.contains(Smoke.chinese ? "立体声" : "Stereo"), "Long stereo WAV metadata")
-            try testAudioControls(view, player)
+            try await testAudioControls(view, player)
         }
         if name == "silent.mp3" {
             window.contentView = nil
@@ -104,10 +104,24 @@ func checkAudio(_ assets: URL, window: NSWindow) async throws {
 }
 
 @MainActor
-private func testAudioControls(_ view: WaveformView, _ player: AVAudioPlayer) throws {
+private func testAudioControls(_ view: WaveformView, _ player: AVAudioPlayer) async throws {
     let controls = view.controls
     func use(_ control: NSControl) {
         control.sendAction(control.action, to: control.target)
+    }
+    // The slider updates synchronously. The audio device can still be priming
+    // or already playing at 1.5× by the time we sample its clock.
+    func checkPlayback(from target: TimeInterval, _ message: String, action: () -> Void) async throws {
+        let start = ProcessInfo.processInfo.systemUptime
+        action()
+        try Smoke.check(abs(controls.position.doubleValue * player.duration - target) < 0.05,
+                        "Playhead positioned at \(target)s")
+        let resumed = try await Smoke.wait {
+            let elapsed = ProcessInfo.processInfo.systemUptime - start
+            let progress = player.currentTime - target
+            return player.isPlaying && progress > 0 && progress <= elapsed * Double(player.rate) + 0.15
+        }
+        try Smoke.check(resumed, "\(message) (at \(player.currentTime)s, playing: \(player.isPlaying))")
     }
     try Smoke.check(!controls.back.isHidden && !controls.forward.isHidden &&
                     controls.total.stringValue == "02:10", "Long audio exposes 15 second skips")
@@ -148,14 +162,14 @@ private func testAudioControls(_ view: WaveformView, _ player: AVAudioPlayer) th
     try Smoke.check(controls.position.doubleValue == 0.75, "Waveform drag follows the pointer")
     view.mouseUp(with: event(.leftMouseUp, at: 0.75))
     try Smoke.check(abs(player.currentTime - 97.5) < 0.05 && !player.isPlaying, "Drag preserves pause")
-    use(controls.play)
+    try await checkPlayback(from: 97.5, "Play before scrubbing") { use(controls.play) }
     view.beginScrubbing()
     controls.position.doubleValue = 0.2
     use(controls.position)
     try Smoke.check(!player.isPlaying && controls.elapsed.stringValue == "00:26", "Drag previews timestamp")
-    view.endScrubbing()
-    try Smoke.check(player.isPlaying && abs(player.currentTime - 26) < 0.15, "Resume after dragging")
+    try await checkPlayback(from: 26, "Resume after dragging") { view.endScrubbing() }
     view.mouseDown(with: event(.leftMouseDown, at: 0.5))
-    view.mouseUp(with: event(.leftMouseUp, at: 0.5))
-    try Smoke.check(player.isPlaying && abs(player.currentTime - 65) < 0.15, "Click waveform to listen from there")
+    try await checkPlayback(from: 65, "Click waveform to listen from there") {
+        view.mouseUp(with: event(.leftMouseUp, at: 0.5))
+    }
 }
