@@ -7,6 +7,7 @@ app="$temp/Smoke.app"
 bin="$app/Contents/MacOS"
 res="$app/Contents/Resources"
 mkdir -p "$bin" "$res"
+xcrun xcstringstool compile Shared/Localizable.xcstrings --output-directory "$res"
 cp Tests/Example.srt "$res/"
 ditto Tests/Project "$res/Project"
 echo '{}' > "$res/secret.json"
@@ -30,6 +31,7 @@ echo incomplete > "$res/broken.mp4"
 cp "$res/landscape.mp4" "$res/Project/assets/embedded.mp4"
 cat > "$app/Contents/Info.plist" <<'PLIST'
 <plist version="1.0"><dict>
+<key>CFBundleDevelopmentRegion</key><string>en</string>
 <key>CFBundleIdentifier</key><string>orca-studio.preview.smoke</string>
 <key>CFBundleExecutable</key><string>Smoke</string>
 <key>CFBundlePackageType</key><string>APPL</string>
@@ -39,7 +41,12 @@ PLIST
 xcrun swiftc -parse-as-library Shared/*.swift App/ProjectAccess.swift FinderBridge/FinderSelection.swift \
     App/OrcaPreviewApp.swift App/ContentView.swift App/FinderController.swift App/LoginItem.swift \
     App/MenuBar.swift App/SettingsView.swift \
-    PreviewExtension/HTMLSupport.swift PreviewExtension/SubtitleRenderer.swift \
+    PreviewExtension/HTMLSupport.swift PreviewExtension/SubtitleRenderer.swift PreviewExtension/JSONRenderer.swift \
     Tests/*.swift -o "$bin/Smoke"
 codesign -s - --force --entitlements App/App.entitlements "$app"
-"$bin/Smoke"
+# Set launch arguments on the isolated test process only. Never change system preferences.
+for lang in en zh-Hans; do
+    echo "Testing $lang"
+    ORCA_TEST_LANGUAGE="$lang" "$bin/Smoke" -AppleLanguages "($lang)"
+done
+ORCA_TEST_LANGUAGE=en "$bin/Smoke" -AppleLanguages '(fr)' --localization-only

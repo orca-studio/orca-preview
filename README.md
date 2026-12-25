@@ -4,15 +4,13 @@
 
 **Press Space in Finder to see what your agent just changed.**
 
-[Website](https://preview.orca-studio.cn) · [简体中文](README_ZH.md) · [Build from source](#build-from-source) · [Issues](https://github.com/orca-studio/orca-preview/issues)
+[Website](https://preview.orca-studio.cn) · [Simplified Chinese](README_ZH.md) · [Build from source](#build-from-source) · [Issues](https://github.com/orca-studio/orca-preview/issues)
 
 Check a storyboard, listen to a voiceover, read the subtitles, then step through the final cut. Orca Preview lives in the Mac menu bar and lets you move through those files with the arrow keys.
 
 Leave an Orca window open while your agent changes a stylesheet or exports a new video to the same path. The preview refreshes automatically and tries to keep your place.
 
-| [HTML scene](Tests/Project/scenes/intro.html) | [Bilingual subtitles](Tests/Example.srt) |
-| --- | --- |
-| ![A scene with local CSS, an SVG wave and frame rate data](docs/assets/html.png) | ![Three pairs of Chinese and English subtitles with timecodes](docs/assets/srt.png) |
+<p align="center"><img src="docs/assets/setup-en.png" width="470" alt="Orca Preview setup with the Finder Spacebar Preview switch"></p>
 
 ## What you can preview
 
@@ -35,13 +33,17 @@ brew install xcodegen
 open ".build/Build/Products/Release/Orca Preview.app"
 ```
 
-Xcode fetches Swift packages on the first build. Fresh checkouts use ad hoc signing. For a stable identity across builds, see [Local signing](CONTRIBUTING.md#local-signing). The app interface is primarily in Chinese.
+Xcode fetches Swift packages on the first build. Fresh checkouts use ad hoc signing. For a stable identity across builds, see [Local signing](CONTRIBUTING.md#local-signing).
 
 ## Try it
 
-1. Click the orca magnifier in the menu bar and choose **打开文件…** (Open File). Open [Example.srt](Tests/Example.srt). This works without Finder access.
-2. To preview from Finder, enable **Finder 空格预览** in settings and follow the macOS permission prompt. Select a video, press **Space**, move between files with **↑ / ↓** and close with **Space** or **Esc**.
-3. Open [intro.html](Tests/Project/scenes/intro.html). Choose **… → 信任项目…** (Trust Project) and select `Tests/Project`. Change `fps` in [scene.json](Tests/Project/assets/scene.json) from 24 to 30. Save and watch the preview update.
+1. **Open a file.** Click the orca icon in the menu bar and choose **Open File…**. Select [Example.srt](Tests/Example.srt) to preview subtitles without granting Finder access.
+2. **Preview from Finder.** In **Settings…**, turn on **Finder Spacebar Preview** and follow the macOS permission prompt. Select a video in Finder and press **Space**. Use **↑ / ↓** to switch files and **Space** or **Esc** to close the preview.
+3. **Watch a page update.** Open [intro.html](Tests/Project/scenes/intro.html). Click the **…** button, choose **Trust Project…** and select `Tests/Project`. Change `fps` in [scene.json](Tests/Project/assets/scene.json) from 24 to 30 and save. The frame rate updates in the open preview.
+
+## Language
+
+Orca Preview follows your Mac’s preferred languages and supports English and Simplified Chinese. To [set the language for this app](https://support.apple.com/guide/mac-help/change-the-system-language-mh26684/mac), go to **System Settings → General → Language & Region → Applications**. Add Orca Preview, choose a language and reopen the app.
 
 ## Permissions
 

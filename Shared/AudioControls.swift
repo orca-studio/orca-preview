@@ -51,13 +51,13 @@ final class AudioControls: NSObject {
             slider.setContentHuggingPriority(.defaultLow, for: .horizontal)
             slider.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
         }
-        position.setAccessibilityLabel("播放进度")
-        volume.setAccessibilityLabel("预览音量")
-        configure(back, "gobackward.15", "后退 15 秒", #selector(skip))
-        configure(forward, "goforward.15", "前进 15 秒", #selector(skip))
-        configure(play, "play.fill", "播放", #selector(toggle))
-        configure(speed, "speedometer", "播放速度", #selector(showRates))
-        configure(speaker, "speaker.wave.3.fill", "静音", #selector(mute))
+        position.setAccessibilityLabel(String(localized: "Playback Position"))
+        volume.setAccessibilityLabel(String(localized: "Preview Volume"))
+        configure(back, "gobackward.15", String(localized: "Skip Back 15 Seconds"), #selector(skip))
+        configure(forward, "goforward.15", String(localized: "Skip Forward 15 Seconds"), #selector(skip))
+        configure(play, "play.fill", String(localized: "Play"), #selector(toggle))
+        configure(speed, "speedometer", String(localized: "Playback Speed"), #selector(showRates))
+        configure(speaker, "speaker.wave.3.fill", String(localized: "Mute"), #selector(mute))
         waveform.addSubview(transport)
         waveform.addSubview(loudness)
         hide()
@@ -129,7 +129,7 @@ final class AudioControls: NSObject {
         if elapsed.stringValue != text { elapsed.stringValue = text }
         if playing != isPlaying {
             playing = isPlaying
-            let title = isPlaying ? "暂停" : "播放"
+            let title = isPlaying ? String(localized: "Pause") : String(localized: "Play")
             play.image = NSImage(systemSymbolName: isPlaying ? "pause.fill" : "play.fill", accessibilityDescription: title)
             play.setAccessibilityLabel(title)
             play.toolTip = title
@@ -154,7 +154,7 @@ final class AudioControls: NSObject {
             let level = volume.floatValue
             waveform?.player?.volume = level
             if level > 0 { unmuted = level }
-            let title = level == 0 ? "取消静音" : "静音"
+            let title = level == 0 ? String(localized: "Unmute") : String(localized: "Mute")
             let symbol = level == 0 ? "speaker.slash.fill" : "speaker.wave.3.fill"
             speaker.image = NSImage(systemSymbolName: symbol, accessibilityDescription: title)
             speaker.toolTip = title

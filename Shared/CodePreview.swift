@@ -24,7 +24,7 @@ struct CodeEditor: Identifiable {
             locate(id).map { Self(name: name, application: $0) }
         }
         if editors.isEmpty, let fallback = locate("com.apple.TextEdit") {
-            return [Self(name: "文本编辑", application: fallback)]
+            return [Self(name: String(localized: "TextEdit"), application: fallback)]
         }
         return editors
     }
@@ -70,7 +70,7 @@ struct CodePreview: View {
                 Spacer(minLength: 0)
             }
             if editors.isEmpty {
-                Text("未找到可用的编辑器").foregroundStyle(.secondary)
+                Text("No editor found").foregroundStyle(.secondary)
             } else {
                 ViewThatFits(in: .horizontal) {
                     buttons(compact: false).fixedSize()
@@ -91,10 +91,10 @@ struct CodePreview: View {
                     HStack(spacing: 6) {
                         Image(nsImage: NSWorkspace.shared.icon(forFile: editor.application.path))
                             .resizable().frame(width: 20, height: 20)
-                        Text(compact ? editor.name : "用 \(editor.name) 打开").lineLimit(1)
+                        Text(compact ? editor.name : String(localized: "Open with \(editor.name)")).lineLimit(1)
                     }
                 }
-                .accessibilityLabel("用 \(editor.name) 打开")
+                .accessibilityLabel(String(localized: "Open with \(editor.name)"))
             }
             if editors.count > 2 {
                 Menu {
@@ -102,7 +102,7 @@ struct CodePreview: View {
                         Button(editor.name) { open(editor) }
                     }
                 } label: {
-                    Image(systemName: "ellipsis").accessibilityLabel("其他编辑器")
+                    Image(systemName: "ellipsis").accessibilityLabel("More Editors")
                 }
                 .fixedSize()
             }
@@ -113,7 +113,7 @@ struct CodePreview: View {
         failure = nil
         Task {
             do { try await editor.open(url) }
-            catch { failure = "无法用 \(editor.name) 打开，请检查文件和应用。" }
+            catch { failure = String(localized: "Can’t open this file with \(editor.name). Check the file and the app.") }
         }
     }
 }

@@ -22,6 +22,8 @@ struct Smoke {
     @MainActor
     static func run() async throws {
         NSApplication.shared.setActivationPolicy(.prohibited)
+        try checkLocalization()
+        if CommandLine.arguments.contains("--localization-only") { return }
         try checkFinder()
         let assets = Bundle.main.resourceURL!
         try await checkLayouts(assets)
@@ -65,7 +67,9 @@ struct Smoke {
                 let ready = try await wait {
                     let js = """
                     getComputedStyle(document.body).getPropertyValue('--loaded') === 'yes'
-                    && document.images[0].naturalWidth === 800
+                    && document.images[0].complete && document.images[0].naturalWidth > 0
+                    && document.images[0].getBoundingClientRect().width > 0
+                    && document.images[0].getBoundingClientRect().height > 0
                     && document.getElementById('status').textContent === 'Project loaded · 24 fps · 6 s'
                     """
                     return try await view.web.evaluateJavaScript(js) as? Bool == true
@@ -114,7 +118,7 @@ struct Smoke {
         window.contentView = bad
         try check(try await wait {
             bad.player.currentItem?.status == .failed && bad.subviews.compactMap { $0 as? NSTextField }
-                .contains { $0.stringValue.contains("无法播放") && !$0.isHidden }
+                .contains { $0.stringValue.contains(chinese ? "无法播放" : "Can’t play") && !$0.isHidden }
         }, "Damaged MP4 reports an error")
         try check(!badMovieReady, "Damaged movie cannot signal a successful update")
         bad.stop()

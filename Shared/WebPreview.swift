@@ -90,7 +90,7 @@ final class WebPreview: NSView, WKNavigationDelegate {
         web.navigationDelegate = self
         web.autoresizingMask = [.width, .height]
         addSubview(web)
-        handler?.onMissing = { [weak self] name in self?.report?("资源不可用 · \(name)") }
+        handler?.onMissing = { [weak self] name in self?.report?(String(localized: "Resource unavailable · \(name)")) }
     }
     required init?(coder: NSCoder) { fatalError() }
 
@@ -141,10 +141,10 @@ final class WebPreview: NSView, WKNavigationDelegate {
     }
 
     func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
-        report?("网页进程已退出，请重新载入。")
+        report?(String(localized: "The web process stopped. Reload the page."))
     }
 
     func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
-        if (error as NSError).code != NSURLErrorCancelled { report?("无法读取网页，请检查文件和项目权限。") }
+        if (error as NSError).code != NSURLErrorCancelled { report?(String(localized: "Can’t load this page. Check the file and project permissions.")) }
     }
 }

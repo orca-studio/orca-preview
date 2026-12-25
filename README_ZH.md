@@ -4,15 +4,13 @@
 
 **在 Finder 按下空格，查看 Agent 刚改好的文件。**
 
-[官网](https://preview.orca-studio.cn) · [English](README.md) · [使用指南](docs/guide.md) · [从源码构建](#build-from-source) · [反馈问题](https://github.com/orca-studio/orca-preview/issues)
+[官网](https://preview.orca-studio.cn) · [英文版](README.md) · [使用指南](docs/guide.md) · [从源码构建](#build-from-source) · [反馈问题](https://github.com/orca-studio/orca-preview/issues)
 
 做一条视频时，你可能刚看完网页分镜，又要试听配音、核对字幕，再回到成片看一个转场。Orca Preview 常驻 Mac 菜单栏。在 Finder 里选中素材，按一次空格，用方向键接着看。
 
 让 Agent 修改网页的样式，或者重新导出视频。只要它写回同一路径，Orca 的预览窗口就会自动更新，并尽量保留阅读或播放位置。
 
-| HTML 项目 · [打开示例](Tests/Project/scenes/intro.html) | 双语字幕 · [查看 SRT](Tests/Example.srt) |
-| --- | --- |
-| ![加载本地样式、波形图和帧率数据的分镜网页](docs/assets/html.png) | ![按时间码排列的三组中英文字幕](docs/assets/srt.png) |
+<p align="center"><img src="docs/assets/setup-zh-Hans.png" width="470" alt="Orca Preview 初次设置中的 Finder 空格预览开关"></p>
 
 ## 按空格能看到什么
 
@@ -43,11 +41,15 @@ open ".build/Build/Products/Release/Orca Preview.app"
 
 ## 第一次预览
 
-1. 点击菜单栏带虎鲸的放大镜，选择「打开文件…」，试试 [Example.srt](Tests/Example.srt)。这一步无需授权访问 Finder。
-2. 想直接按空格时，在设置中启用「Finder 空格预览」，按 macOS 提示授权。选中一个视频，按 **空格** 打开，用 **↑ / ↓** 切换，按 **空格** 或 **Esc** 关闭。
-3. 打开 [intro.html](Tests/Project/scenes/intro.html)，点「… → 信任项目…」，选择 `Tests/Project`。把 [scene.json](Tests/Project/assets/scene.json) 里的 `fps` 从 24 改成 30 并保存。保持窗口打开，观察帧率变化。
+1. **打开文件。** 点击菜单栏带虎鲸的放大镜，选择「打开文件…」，用 [Example.srt](Tests/Example.srt) 试读字幕。这一步无需授权访问 Finder。
+2. **在 Finder 中预览。** 打开「设置…」，开启「Finder 空格预览」，按 macOS 提示授权。在 Finder 选中一个视频，按 **空格** 打开，用 **↑ / ↓** 切换文件，按 **空格** 或 **Esc** 关闭。
+3. **查看网页更新。** 打开 [intro.html](Tests/Project/scenes/intro.html)，点「… → 信任项目…」，选择 `Tests/Project`。把 [scene.json](Tests/Project/assets/scene.json) 里的 `fps` 从 24 改成 30 并保存。预览窗口里的帧率会随之更新。
 
-### 权限与边界
+## 界面语言
+
+Orca Preview 支持简体中文和英文，默认跟随 Mac 的首选语言。如需[单独设置应用语言](https://support.apple.com/zh-cn/guide/mac-help/mh26684/mac)，请前往「系统设置 → 通用 → 语言与地区 → 应用程序」，添加 Orca Preview，选择语言后重新打开应用。
+
+## 权限与边界
 
 - **Finder 空格预览可选。** 独立辅助程序在主应用沙箱之外运行，只给 Finder 注册按键过滤器。关闭它后，仍可从菜单栏打开文件。应用不修改默认打开方式。
 - **系统决定 Quick Look 扩展的选择。** Markdown、SRT 和 JSON 继续走系统入口。若其他扩展接管预览，可通过 Orca 菜单栏直接打开。

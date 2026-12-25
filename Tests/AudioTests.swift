@@ -28,7 +28,7 @@ func checkAudio(_ assets: URL, window: NSWindow) async throws {
                         view.playhead.superlayer === view.layer, "Audible single play with a red line for " + name)
         if name == "long.wav" {
             try Smoke.check(audio.summary.contains("2:10") && audio.summary.contains("48000 Hz") &&
-                            audio.summary.contains("立体声"), "Long stereo WAV metadata")
+                            audio.summary.contains(Smoke.chinese ? "立体声" : "Stereo"), "Long stereo WAV metadata")
             try testAudioControls(view, player)
         }
         if name == "silent.mp3" {
@@ -92,7 +92,7 @@ func checkAudio(_ assets: URL, window: NSWindow) async throws {
     let broken = WaveformView(url: assets.appendingPathComponent("broken.wav")) { falseUpdates += 1 }
     window.contentView = broken
     try Smoke.check(try await Smoke.wait {
-        (broken.subviews.first as? NSTextField)?.stringValue == "无法读取音频波形"
+        (broken.subviews.first as? NSTextField)?.stringValue == (Smoke.chinese ? "无法读取音频波形" : "Can’t read the audio waveform")
     }, "Corrupt audio has a readable fallback")
     broken.stop()
     let cancelled = WaveformView(url: url) { falseUpdates += 1 }
@@ -113,6 +113,9 @@ private func testAudioControls(_ view: WaveformView, _ player: AVAudioPlayer) th
                     controls.total.stringValue == "02:10", "Long audio exposes 15 second skips")
     use(controls.play)
     try Smoke.check(!player.isPlaying, "Pause from the playback bar")
+    try Smoke.check(controls.play.toolTip == (Smoke.chinese ? "播放" : "Play") &&
+                    controls.back.toolTip == (Smoke.chinese ? "后退 15 秒" : "Skip Back 15 Seconds"),
+                    "Playback controls use localized labels")
     controls.position.doubleValue = 0.5
     use(controls.position)
     try Smoke.check(abs(player.currentTime - 65) < 0.05 && !player.isPlaying &&

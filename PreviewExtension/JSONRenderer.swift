@@ -10,7 +10,8 @@ enum JSONRenderer {
             do {
                 _ = try JSONSerialization.jsonObject(with: data, options: [.fragmentsAllowed])
             } catch {
-                banner = "<span class=\"err\">⚠︎ JSON 无效：\(HTMLSupport.escape(error.localizedDescription))</span>"
+                let message = String(localized: "Invalid JSON. \(error.localizedDescription)")
+                banner = "<span class=\"err\">⚠︎ \(HTMLSupport.escape(message))</span>"
             }
         }
         let body = "\(banner)<pre>\(highlight(raw))</pre>"

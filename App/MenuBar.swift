@@ -51,28 +51,28 @@ extension AppDelegate: NSMenuDelegate {
             .withSymbolConfiguration(.init(pointSize: 9, weight: .regular).applying(.init(paletteColors: [tint])))
         status.toolTip = finder.summary
         menu.addItem(.separator())
-        _ = add("打开文件…", #selector(chooseFile), key: "o")
+        _ = add(String(localized: "Open File…"), #selector(chooseFile), key: "o")
         menu.addItem(.separator())
-        add("自动刷新", #selector(toggleRefresh)).state = autoRefresh ? .on : .off
+        add(String(localized: "Auto Refresh"), #selector(toggleRefresh)).state = autoRefresh ? .on : .off
         let approval = login.status == .requiresApproval
-        add(approval ? "登录时启动 · 等待批准…" : "登录时启动", #selector(toggleLogin))
+        add(approval ? String(localized: "Launch at Login · Awaiting Approval…") : String(localized: "Launch at Login"), #selector(toggleLogin))
             .state = approval ? .mixed : (login.enabled ? .on : .off)
         menu.addItem(.separator())
-        _ = add("设置…", #selector(showSettings), key: ",")
-        _ = add("关于 Orca Preview", #selector(showAbout))
+        _ = add(String(localized: "Settings…"), #selector(showSettings), key: ",")
+        _ = add(String(localized: "About Orca Preview"), #selector(showAbout))
         menu.addItem(.separator())
-        menu.addItem(withTitle: "退出 Orca Preview", action: #selector(NSApplication.terminate(_:)),
+        menu.addItem(withTitle: String(localized: "Quit Orca Preview"), action: #selector(NSApplication.terminate(_:)),
                      keyEquivalent: "q").target = NSApp
     }
 
     static func finderTitle(_ state: BridgeSignal) -> String {
         switch state {
-        case .running: return "Finder 空格预览已启用"
-        case .permission: return "Finder 空格预览需要授权…"
-        case .unavailable: return "Finder 空格预览未连接…"
-        case .openFailed: return "无法打开 Finder 选中项…"
-        case .query: return "正在连接 Finder…"
-        default: return "Finder 空格预览已关闭"
+        case .running: return String(localized: "Finder Spacebar Preview Is On")
+        case .permission: return String(localized: "Finder Spacebar Preview Needs Permission…")
+        case .unavailable: return String(localized: "Finder Spacebar Preview Is Disconnected…")
+        case .openFailed: return String(localized: "Can’t Open Finder Selection…")
+        case .query: return String(localized: "Connecting to Finder…")
+        default: return String(localized: "Finder Spacebar Preview Is Off")
         }
     }
 

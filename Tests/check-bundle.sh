@@ -39,6 +39,15 @@ guard let iconURL = Bundle(url: root)?.url(forResource: "OrcaPreviewMenuTemplate
 else { print("Missing or invalid Orca menu bar icon"); exit(1) }
 print("✓ Orca menu bar icon loads at 18 pt")
 let ext = root.appendingPathComponent("Contents/PlugIns/OrcaPreviewExtension.appex")
+for url in [root, ext] {
+    guard let bundle = Bundle(url: url), bundle.developmentLocalization == "en",
+          Set(["en", "zh-Hans"]).isSubset(of: bundle.localizations),
+          let path = bundle.url(forResource: "zh-Hans", withExtension: "lproj"),
+          let chinese = Bundle(url: path),
+          chinese.localizedString(forKey: "Disk Usage", value: nil, table: nil) == "磁盘占用"
+    else { print("Missing English or Simplified Chinese resources:", url.lastPathComponent); exit(1) }
+}
+print("✓ App and Quick Look include English and Simplified Chinese")
 let required = Set(["public.python-script", "com.netscape.javascript-source", "public.source-code"])
 guard let declarations = Bundle(url: root)?.infoDictionary?["CFBundleDocumentTypes"] as? [[String: Any]],
       let code = declarations.first(where: { $0["CFBundleTypeName"] as? String == "Source code" }),

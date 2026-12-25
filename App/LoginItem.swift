@@ -22,10 +22,12 @@ final class LoginItem: ObservableObject {
         case .enabled where enabling, .requiresApproval where enabling, .notRegistered where !enabling:
             return nil
         case .notFound:
-            return "macOS 找不到当前应用的登录项。请在「登录项」中移除旧版 Orca Preview" +
-                (enabling ? "，再添加当前安装的应用。" : "。")
+            if enabling {
+                return String(localized: "Remove the old Orca Preview entry from Login Items, then add the current app.")
+            }
+            return String(localized: "Remove the old Orca Preview entry from Login Items.")
         default:
-            return "登录项更新失败，请在系统设置中检查 Orca Preview。"
+            return String(localized: "Couldn’t update the login item. Check Orca Preview in System Settings.")
         }
     }
 

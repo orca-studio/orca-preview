@@ -16,7 +16,7 @@ struct ContentView: View {
                 VStack(spacing: 14) {
                     Image(systemName: "doc.badge.ellipsis").font(.title)
                     Text(message).multilineTextAlignment(.center)
-                    Button("打开其他文件…", action: app.chooseFile)
+                    Button("Open Another File…", action: app.chooseFile)
                 }
                 .padding(20)
             }
@@ -26,7 +26,7 @@ struct ContentView: View {
                     Image(systemName: "info.circle")
                     Text(notice).lineLimit(2)
                     Spacer()
-                    Button { app.notice = nil } label: { Image(systemName: "xmark") }.buttonStyle(.plain)
+                    Button { app.notice = nil } label: { Image(systemName: "xmark").accessibilityLabel("Dismiss") }.buttonStyle(.plain)
                 }.padding(12).background(.regularMaterial)
             }
         }

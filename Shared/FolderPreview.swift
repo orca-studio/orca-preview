@@ -1,5 +1,13 @@
 import SwiftUI
 
+extension FolderUsage {
+    var itemCounts: String {
+        let fileCount = String(localized: "\(files) files")
+        let folderCount = String(localized: "\(folders) subfolders")
+        return fileCount + " · " + folderCount
+    }
+}
+
 /// A non-interactive summary of this folder, including nested contents.
 struct FolderPreview: View {
     let url: URL
@@ -18,27 +26,27 @@ struct FolderPreview: View {
         VStack(alignment: .leading, spacing: 15) {
             HStack(spacing: 8) {
                 Image(systemName: "internaldrive").foregroundStyle(.secondary)
-                Text("磁盘占用").font(.headline)
+                Text("Disk Usage").font(.headline)
                 Spacer()
                 if scanning {
                     ProgressView().controlSize(.small)
-                    Text("正在统计…").foregroundStyle(.secondary)
+                    Text("Calculating…").foregroundStyle(.secondary)
                 }
             }
             if failed {
-                Text("无法读取这个文件夹，请检查访问权限。").foregroundStyle(.secondary)
+                Text("Can’t read this folder. Check its permissions.").foregroundStyle(.secondary)
             } else if let usage {
                 HStack(alignment: .firstTextBaseline, spacing: 16) {
                     Text(size(usage.allocated))
                         .font(.system(size: 34, weight: .semibold, design: .rounded))
                         .monospacedDigit().minimumScaleFactor(0.65).lineLimit(1)
                     Spacer(minLength: 0)
-                    Text("\(usage.files) 个文件 · \(usage.folders) 个子文件夹")
+                    Text(usage.itemCounts)
                         .foregroundStyle(.secondary).monospacedDigit()
                 }
                 bar(usage)
                 if usage.files + usage.folders == 0 && !scanning && usage.skipped == 0 {
-                    Text("空文件夹").foregroundStyle(.secondary)
+                    Text("Empty Folder").foregroundStyle(.secondary)
                 }
                 VStack(spacing: 0) {
                     ForEach(usage.largest.indices, id: \.self) { i in
@@ -47,18 +55,18 @@ struct FolderPreview: View {
                             color: colors[i], bytes: entry.bytes, total: usage.allocated)
                     }
                     if usage.remaining > 0 {
-                        row("其他", icon: "ellipsis", color: .secondary,
+                        row(String(localized: "Other"), icon: "ellipsis", color: .secondary,
                             bytes: usage.remaining, total: usage.allocated)
                     }
                 }
                 Divider()
                 HStack {
-                    Text("文件大小合计 " + size(usage.logical))
+                    Text(String(localized: "Total file size \(size(usage.logical))"))
                     Spacer()
                     if usage.skipped > 0 {
-                        Text("部分统计 · 已跳过 \(usage.skipped) 项").foregroundStyle(.orange)
+                        Text(String(localized: "Partial results · \(usage.skipped) items skipped")).foregroundStyle(.orange)
                     } else {
-                        Text("含隐藏文件 · 不跟随符号链接")
+                        Text("Includes hidden files · Skips symbolic links")
                     }
                 }
                 .font(.caption).foregroundStyle(.secondary)
