@@ -55,8 +55,10 @@ if (( notarize )); then
 fi
 
 # Notarization requires a secure timestamp, which a plain Xcode build leaves out.
+# It also keeps debug symbols, which record source paths on this Mac. Strip them before signing.
 ORCA_SIGN_IDENTITY="$identity" ORCA_DEVELOPMENT_TEAM="$team" \
-    scripts/build-local.sh -quiet OTHER_CODE_SIGN_FLAGS=--timestamp
+    scripts/build-local.sh -quiet OTHER_CODE_SIGN_FLAGS=--timestamp \
+    DEPLOYMENT_POSTPROCESSING=YES STRIP_INSTALLED_PRODUCT=YES STRIP_STYLE=debugging
 
 app="$PWD/.build/Build/Products/Release/Orca Preview.app"
 for bundle in "$app" "$app/Contents/Helpers/Orca Preview Finder.app" "$app/Contents/PlugIns/OrcaPreviewExtension.appex"; do
@@ -69,6 +71,14 @@ for bundle in "$app" "$app/Contents/Helpers/Orca Preview Finder.app" "$app/Conte
     fi
     echo "✓ $(basename "$bundle") · Developer ID, timestamp and hardened runtime"
 done
+# grep exits with 1 only when it read everything and found nothing.
+status=0
+leaks=$(LC_ALL=C /usr/bin/grep -rlaF -e "$HOME/" -e "$PWD/" "$app") || status=$?
+if (( status != 1 )); then
+    printf 'Local paths found in the app, or the check failed:\n%s\n' "$leaks" >&2
+    exit 1
+fi
+echo "✓ No local paths in the app"
 version=$(plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.plist")
 
 temp=$(mktemp -d "${TMPDIR:-/tmp}/orca-release.XXXXXXXX")
