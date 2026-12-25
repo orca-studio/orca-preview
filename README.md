@@ -4,7 +4,7 @@
 
 **Press Space in Finder to see what your agent just changed.**
 
-[Website](https://preview.orca-studio.cn) · [Simplified Chinese](README_ZH.md) · [Build from source](#build-from-source) · [Issues](https://github.com/orca-studio/orca-preview/issues)
+[Website](https://preview.orca-studio.cn) · [Simplified Chinese](README_ZH.md) · [Install](#install) · [Build from source](#build-from-source) · [Issues](https://github.com/orca-studio/orca-preview/issues)
 
 Check a storyboard, listen to a voiceover, read the subtitles, then step through the final cut. Use the arrow keys in Finder to move through previews. For longer reads, open the main window from the menu bar or your terminal.
 
@@ -21,9 +21,19 @@ Leave an Orca window open while your agent changes a stylesheet or exports a new
 - **Folders** show estimated disk usage, file counts and the five largest immediate children.
 - **Source files** show metadata and shortcuts to local editors such as VS Code and Zed.
 
+## Install
+
+Orca Preview runs on **macOS 13 or later** with Apple silicon. Install it with [Homebrew](https://brew.sh).
+
+```sh
+brew install --cask orca-studio/tap/orca-preview
+```
+
+Or download the DMG from the [latest release](https://github.com/orca-studio/orca-preview/releases/latest) and drag the app to Applications. Both are signed and notarized by Apple.
+
 ## Build from source
 
-The app runs on **macOS 13 or later**. Building requires full Xcode 26 or later and [XcodeGen](https://github.com/yonaskolb/XcodeGen). There is no signed, notarized installer yet.
+Building requires full Xcode 26 or later and [XcodeGen](https://github.com/yonaskolb/XcodeGen).
 
 [Download the source ZIP](https://github.com/orca-studio/orca-preview/archive/refs/heads/main.zip), unpack it and run these commands in the project directory.
 
@@ -45,12 +55,17 @@ Xcode fetches Swift packages on the first build. Fresh checkouts use ad hoc sign
 
 The main window has a collapsible outline, file history, search (⌘F), zoom and sharing. It appears in the Dock while open. Finder Space uses a separate, temporary preview. Close the main window with ⌘W to return to the menu bar.
 
-To use the bundled command, keep the app in a stable location. The example assumes you installed it in `~/Applications` and have `~/.local/bin` on your PATH.
+Homebrew adds the `orca-preview` command for you.
+
+```sh
+orca-preview README.md
+```
+
+If you installed the app another way, keep it in a stable location and link the bundled command yourself. The example assumes the app is in `/Applications` and `~/.local/bin` is on your PATH.
 
 ```sh
 mkdir -p ~/.local/bin
-ln -s "$HOME/Applications/Orca Preview.app/Contents/Helpers/orca-preview" ~/.local/bin/orca-preview
-orca-preview README.md
+ln -s "/Applications/Orca Preview.app/Contents/Helpers/orca-preview" ~/.local/bin/orca-preview
 ```
 
 ### Warp
@@ -58,8 +73,8 @@ orca-preview README.md
 Choose **$EDITOR** for file links under **Settings → Code → Editor and Code Review**. Turn off Warp’s built-in Markdown viewer for those links. With the Zed CLI installed, add the following after any existing editor settings in `~/.zshrc` and open a new Warp tab.
 
 ```sh
-if [[ "${TERM_PROGRAM:-}" == WarpTerminal && -x "$HOME/.local/bin/orca-preview" ]]; then
-  export EDITOR="$HOME/.local/bin/orca-preview"
+if [[ "${TERM_PROGRAM:-}" == WarpTerminal ]] && command -v orca-preview >/dev/null; then
+  export EDITOR="$(command -v orca-preview)"
 fi
 ```
 

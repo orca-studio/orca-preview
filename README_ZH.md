@@ -4,7 +4,7 @@
 
 **在 Finder 按下空格，查看 Agent 刚改好的文件。**
 
-[官网](https://preview.orca-studio.cn) · [英文版](README.md) · [使用指南](docs/guide.md) · [从源码构建](#build-from-source) · [反馈问题](https://github.com/orca-studio/orca-preview/issues)
+[官网](https://preview.orca-studio.cn) · [英文版](README.md) · [使用指南](docs/guide.md) · [安装](#install) · [从源码构建](#build-from-source) · [反馈问题](https://github.com/orca-studio/orca-preview/issues)
 
 做一条视频时，你可能刚看完网页分镜，又要试听配音、核对字幕，再回到成片看一个转场。在 Finder 选中素材，按一次空格，用方向键接着看。要读长文，可以从菜单栏或终端打开主窗口。
 
@@ -23,11 +23,23 @@
 | 文件夹 | 查看估算的磁盘占用、文件数量，以及占用最大的五个直属文件或子目录。 |
 | 源代码 | 查看语言、大小和修改时间，按需交给已安装的 VS Code、Zed 等编辑器。 |
 
+<a id="install"></a>
+
+## 安装
+
+支持搭载 Apple 芯片、运行 **macOS 13 及以上**的 Mac。使用 [Homebrew](https://brew.sh/zh-cn/) 安装：
+
+```sh
+brew install --cask orca-studio/tap/orca-preview
+```
+
+也可以从[最新版本](https://github.com/orca-studio/orca-preview/releases/latest)下载 DMG，把应用拖到「应用程序」。两种方式安装的都是经过 Apple 公证的签名版本。
+
 <a id="build-from-source"></a>
 
 ## 从源码构建
 
-当前提供源码，尚未发布签名和公证的安装包。应用运行于 **macOS 13 及以上**，构建需要完整的 Xcode 26 或更高版本和 [XcodeGen](https://github.com/yonaskolb/XcodeGen)。
+构建需要完整的 Xcode 26 或更高版本和 [XcodeGen](https://github.com/yonaskolb/XcodeGen)。
 
 [下载源码 ZIP](https://github.com/orca-studio/orca-preview/archive/refs/heads/main.zip)，解压后在项目根目录运行以下命令。
 
@@ -49,12 +61,17 @@ open ".build/Build/Products/Release/Orca Preview.app"
 
 主窗口提供可折叠的大纲、文件历史、文内搜索（⌘F）、缩放和分享。主窗口打开时会显示 Dock 图标，按 ⌘W 关闭后回到菜单栏。Finder 空格预览使用独立窗口，不会替换正在阅读的文档。
 
-命令行工具随应用一起安装。如果已将应用放到 `~/Applications`，且 `~/.local/bin` 在 PATH 中，可运行以下命令。
+用 Homebrew 安装后，可以直接使用 `orca-preview` 命令。
+
+```sh
+orca-preview README_ZH.md
+```
+
+用其他方式安装时，需要自己链接应用内的命令。下面的例子假设应用在 `/Applications`，且 `~/.local/bin` 在 PATH 中。
 
 ```sh
 mkdir -p ~/.local/bin
-ln -s "$HOME/Applications/Orca Preview.app/Contents/Helpers/orca-preview" ~/.local/bin/orca-preview
-orca-preview README_ZH.md
+ln -s "/Applications/Orca Preview.app/Contents/Helpers/orca-preview" ~/.local/bin/orca-preview
 ```
 
 ### 在 Warp 里使用
@@ -62,8 +79,8 @@ orca-preview README_ZH.md
 在 Warp 设置的代码编辑器选项里，将文件链接的打开方式设为 **$EDITOR**，关闭默认使用内置 Markdown 阅读器的选项。安装 Zed 命令行工具后，把下面这段放在 `~/.zshrc` 已有的编辑器设置之后，再打开新的 Warp 标签页。
 
 ```sh
-if [[ "${TERM_PROGRAM:-}" == WarpTerminal && -x "$HOME/.local/bin/orca-preview" ]]; then
-  export EDITOR="$HOME/.local/bin/orca-preview"
+if [[ "${TERM_PROGRAM:-}" == WarpTerminal ]] && command -v orca-preview >/dev/null; then
+  export EDITOR="$(command -v orca-preview)"
 fi
 ```
 
